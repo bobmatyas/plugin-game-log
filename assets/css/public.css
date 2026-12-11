@@ -55,7 +55,6 @@
 }
 
 .game__log__container__game .wp-block-post-title {
-	color: var(--wp--preset--color--black);
     font-size: var(--wp--preset--font-size--small);
 }
 
