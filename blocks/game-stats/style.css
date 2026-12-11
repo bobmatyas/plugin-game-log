@@ -11,26 +11,25 @@
 }
 
 .game-log-stats-block .stat-box {
-    background: #fff;
-    border: 1px solid #ccd0d4;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 25%, transparent);
     border-radius: 8px;
     padding: 20px;
     text-align: center;
     min-width: 120px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 15%, transparent);
 }
 
 .game-log-stats-block .stat-box h3 {
     font-size: 2.5em;
     margin: 0 0 8px 0;
-    color: #23282d;
+    color: currentColor;
     font-weight: 700;
     line-height: 1;
 }
 
 .game-log-stats-block .stat-box p {
     margin: 0;
-    color: #666;
+    color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 70%, transparent);
     font-size: 14px;
     font-weight: 500;
     text-transform: uppercase;
