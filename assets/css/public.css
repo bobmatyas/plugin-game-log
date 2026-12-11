@@ -74,24 +74,22 @@
 .game__log__container .wp-block-query-pagination a,
 .game__log__container .wp-block-query-pagination span {
     padding: 8px 12px;
-    border: 1px solid #ddd;
+    border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 25%, transparent);
     border-radius: 4px;
     text-decoration: none;
-    color: #333;
-    background: #fff;
-    transition: all 0.2s ease;
+    color: currentColor;
+    background: transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .game__log__container .wp-block-query-pagination a:hover {
-    background: #0073aa;
-    color: #fff;
-    border-color: #0073aa;
+    background: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 12%, transparent);
+    border-color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 45%, transparent);
 }
 
 .game__log__container .wp-block-query-pagination .current {
-    background: #0073aa;
-    color: #fff;
-    border-color: #0073aa;
+    background: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 18%, transparent);
+    border-color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 55%, transparent);
 }
 
 /* No Results Styles */
