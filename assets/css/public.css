@@ -33,7 +33,8 @@
 }
 
 .game__log__container__game li {
-	margin-top: 0px; /* resets built-in WP style */
+	margin-block-start: 0; /* resets built-in WP style */
+	margin-block-end: 2rem;
 	max-width: 150px;
 }
 
