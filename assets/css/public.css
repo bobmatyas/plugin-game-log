@@ -45,12 +45,12 @@
 .game__log__container__game .wp-block-post-featured-image {
     width: 150px;
     height: auto;
-	border-radius: 5px;
 	max-width: 150px;
 }
 
 .game__log__container__game .wp-block-post-featured-image img {
-	border-radius: 5px;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 25%, transparent);
+	box-sizing: border-box;
 	width: 150px;
     height: auto;
 }
@@ -76,7 +76,6 @@
 .game__log__container .wp-block-query-pagination span {
     padding: 8px 12px;
     border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 25%, transparent);
-    border-radius: 4px;
     text-decoration: none;
     color: currentColor;
     background: transparent;
