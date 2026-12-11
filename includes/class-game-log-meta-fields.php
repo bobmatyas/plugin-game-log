@@ -23,52 +23,150 @@ class Game_Log_Meta_Fields {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_meta_fields' ) );
+		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 	}
 
 	/**
-	 * Register meta fields for the game post type
+	 * Register meta fields for the game post type.
+	 *
+	 * Keys match the post meta already stored for existing games.
 	 */
 	public function register_meta_fields(): void {
-		$meta_fields = array(
-			'game_rating'       => array(
-				'type'              => 'number',
+		$auth = array( $this, 'meta_auth_callback' );
+
+		register_post_meta(
+			'game',
+			'_game_rating',
+			array(
+				'type'              => 'string',
 				'description'       => __( 'Game rating from 1 to 10', 'mode7-game-log' ),
 				'single'            => true,
+				'default'           => '',
 				'sanitize_callback' => array( $this, 'sanitize_rating' ),
-				'auth_callback'     => array( $this, 'meta_auth_callback' ),
-				'show_in_rest'      => true,
-			),
-			'game_release_date' => array(
+				'auth_callback'     => $auth,
+				'show_in_rest'      => $this->rest_schema( array( 'view', 'edit' ) ),
+			)
+		);
+
+		register_post_meta(
+			'game',
+			'_game_release_date',
+			array(
 				'type'              => 'string',
 				'description'       => __( 'Game release date', 'mode7-game-log' ),
 				'single'            => true,
-				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => array( $this, 'meta_auth_callback' ),
-				'show_in_rest'      => true,
-			),
-			'game_igdb_id'      => array(
+				'default'           => '',
+				'sanitize_callback' => array( $this, 'sanitize_release_date' ),
+				'auth_callback'     => $auth,
+				'show_in_rest'      => $this->rest_schema( array( 'view', 'edit' ) ),
+			)
+		);
+
+		register_post_meta(
+			'game',
+			'_game_igdb_id',
+			array(
 				'type'              => 'string',
 				'description'       => __( 'IGDB game ID', 'mode7-game-log' ),
 				'single'            => true,
+				'default'           => '',
 				'sanitize_callback' => 'sanitize_text_field',
-				'auth_callback'     => array( $this, 'meta_auth_callback' ),
-				'show_in_rest'      => false,
+				'auth_callback'     => $auth,
+				'show_in_rest'      => $this->rest_schema( array( 'edit' ) ),
+			)
+		);
+	}
+
+	/**
+	 * REST schema for a single string meta value.
+	 *
+	 * Rating is a string so an empty value stays empty instead of becoming 0.
+	 *
+	 * @param string[] $context REST contexts that include this field.
+	 * @return array<string, array<string, mixed>>
+	 */
+	private function rest_schema( array $context ): array {
+		return array(
+			'schema' => array(
+				'type'    => 'string',
+				'context' => $context,
 			),
 		);
-
-		foreach ( $meta_fields as $meta_key => $args ) {
-			register_meta( 'post', $meta_key, $args );
-		}
 	}
+
 	/**
-	 * Sanitize rating field
+	 * Enqueue the Game Details sidebar for the game editor.
+	 */
+	public function enqueue_editor_assets(): void {
+		$screen = get_current_screen();
+
+		if ( ! $screen || 'game' !== $screen->post_type ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			'game-log-details-panel',
+			GAME_LOG_PLUGIN_URL . 'assets/js/game-details-panel.js',
+			array( 'wp-plugins', 'wp-editor', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-i18n' ),
+			GAME_LOG_VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Sanitize a rating to a 1–10 value with at most one decimal place.
+	 *
+	 * Empty and invalid values stay empty so an unrated game is not stored as 0.
 	 *
 	 * @param mixed $value Rating value to sanitize.
-	 * @return float|string Sanitized rating or empty string if invalid.
+	 * @return string Sanitized rating, or an empty string.
 	 */
-	public function sanitize_rating( $value ) {
-		$value = floatval( $value );
-		return ( $value >= 1 && $value <= 10 ) ? $value : '';
+	public function sanitize_rating( $value ): string {
+		if ( null === $value || false === $value ) {
+			return '';
+		}
+
+		if ( is_string( $value ) ) {
+			$value = trim( $value );
+		}
+
+		if ( '' === $value || ! is_numeric( $value ) ) {
+			return '';
+		}
+
+		$rating = round( (float) $value, 1 );
+
+		if ( $rating < 1 || $rating > 10 ) {
+			return '';
+		}
+
+		return rtrim( rtrim( number_format( $rating, 1, '.', '' ), '0' ), '.' );
+	}
+
+	/**
+	 * Sanitize a release date as Y-m-d.
+	 *
+	 * @param mixed $value Release date to sanitize.
+	 * @return string Sanitized date, or an empty string.
+	 */
+	public function sanitize_release_date( $value ): string {
+		if ( ! is_string( $value ) && ! is_numeric( $value ) ) {
+			return '';
+		}
+
+		$value = sanitize_text_field( (string) $value );
+
+		if ( '' === $value ) {
+			return '';
+		}
+
+		$parsed = DateTime::createFromFormat( '!Y-m-d', $value );
+
+		if ( ! $parsed || $parsed->format( 'Y-m-d' ) !== $value ) {
+			return '';
+		}
+
+		return $value;
 	}
 
 	/**

@@ -23,8 +23,6 @@ class Game_Log_Post_Type {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
-		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
-		add_action( 'save_post', array( $this, 'save_meta_boxes' ) );
 	}
 
 	/**
@@ -77,103 +75,5 @@ class Game_Log_Post_Type {
 		);
 
 		register_post_type( 'game', $args );
-	}
-
-	/**
-	 * Add meta boxes for game custom fields
-	 */
-	public function add_meta_boxes(): void {
-		add_meta_box(
-			'game_details',
-			__( 'Game Details', 'mode7-game-log' ),
-			array( $this, 'game_details_meta_box' ),
-			'game',
-			'normal',
-			'high'
-		);
-	}
-
-	/**
-	 * Game details meta box callback
-	 *
-	 * @param WP_Post $post The post object.
-	 */
-	public function game_details_meta_box( $post ): void {
-		wp_nonce_field( 'game_details_meta_box', 'game_details_meta_box_nonce' );
-
-		$rating       = get_post_meta( $post->ID, '_game_rating', true );
-		$release_date = get_post_meta( $post->ID, '_game_release_date', true );
-		$igdb_id      = get_post_meta( $post->ID, '_game_igdb_id', true );
-
-		?>
-		<table class="form-table">
-			<tr>
-				<th scope="row">
-					<label for="game_rating"><?php esc_html_e( 'Rating', 'mode7-game-log' ); ?></label>
-				</th>
-				<td>
-					<input type="number" id="game_rating" name="game_rating" value="<?php echo esc_attr( $rating ); ?>" min="1" max="10" step="0.1" />
-					<p class="description"><?php esc_html_e( 'Rate the game from 1 to 10', 'mode7-game-log' ); ?></p>
-				</td>
-			</tr>
-			<tr>
-				<th scope="row">
-					<label for="game_release_date"><?php esc_html_e( 'Release Date', 'mode7-game-log' ); ?></label>
-				</th>
-				<td>
-					<input type="date" id="game_release_date" name="game_release_date" value="<?php echo esc_attr( $release_date ); ?>" />
-				</td>
-			</tr>
-			<tr>
-				<th scope="row">
-					<label for="game_igdb_id"><?php esc_html_e( 'IGDB ID', 'mode7-game-log' ); ?></label>
-				</th>
-				<td>
-					<input type="text" id="game_igdb_id" name="game_igdb_id" value="<?php echo esc_attr( $igdb_id ); ?>" readonly />
-					<p class="description"><?php esc_html_e( 'Internal IGDB identifier', 'mode7-game-log' ); ?></p>
-				</td>
-			</tr>
-		</table>
-		<?php
-	}
-
-	/**
-	 * Save meta box data.
-	 *
-	 * Game status is the game_status taxonomy, edited from the block editor
-	 * sidebar. This meta box is submitted after that save, so writing the
-	 * taxonomy here would replace the sidebar selection with a stale value.
-	 *
-	 * @param int $post_id The post ID.
-	 */
-	public function save_meta_boxes( $post_id ): void {
-		// Check nonce.
-		if ( ! isset( $_POST['game_details_meta_box_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['game_details_meta_box_nonce'] ) ), 'game_details_meta_box' ) ) {
-			return;
-		}
-
-		// Check if autosave.
-		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-			return;
-		}
-
-		// Check permissions.
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			return;
-		}
-
-		// Save meta fields.
-		$fields = array(
-			'game_rating'       => 'sanitize_text_field',
-			'game_release_date' => 'sanitize_text_field',
-			'game_igdb_id'      => 'sanitize_text_field',
-		);
-
-		foreach ( $fields as $field => $sanitize_callback ) {
-			if ( isset( $_POST[ $field ] ) ) {
-				$value = call_user_func( $sanitize_callback, sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) );
-				update_post_meta( $post_id, '_' . $field, $value );
-			}
-		}
 	}
 }
