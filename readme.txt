@@ -1,8 +1,8 @@
 === Mode7 Game Log ===
 Contributors: lastsplash
 Tags: games, gaming, video games, game tracking, 
-Requires at least: 6.9
-Tested up to: 7.1
+Requires at least: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 1.0.8
 License: GPLv2 or later
@@ -46,7 +46,7 @@ IGBD.com is powered by Twitch. To use the API, a free Twitch Developer Account i
 
 = Requirements =
 
-* WordPress 6.8 or higher
+* WordPress 7.1 or higher
 * PHP 8.2 or higher
 * IGDB API credentials (free registration required)
 
