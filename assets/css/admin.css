@@ -140,7 +140,8 @@
 .game-search-form {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-block-start: 20px;
+    margin-block-end: 20px;
 }
 
 .game-search-form input {

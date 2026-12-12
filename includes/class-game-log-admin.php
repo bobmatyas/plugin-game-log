@@ -93,8 +93,7 @@ class Game_Log_Admin {
 			<div class="game-search-container">
 				<form id="game-search-form" class="game-search-form">
 					<div class="search-field-group">
-						<p><?php esc_html_e( 'Search the Internet Gaming Database for a game to add to your log.', 'mode7-game-log' ); ?></p>
-						<label for="game-search-input"><?php esc_html_e( 'Search for a game:', 'mode7-game-log' ); ?></label>
+						<label for="game-search-input"><?php esc_html_e( 'Add a game to your game log.', 'mode7-game-log' ); ?></label>
 						<div class="search-input-wrapper">
 							<input 
 								type="text" 
@@ -318,7 +317,7 @@ class Game_Log_Admin {
 					</div>
 					<div class="game-search-modal-body">
 						<div id="game-search-modal-notice" class="game-search-modal-notice" role="alert" aria-live="polite"></div>
-						<p><?php esc_html_e( 'Search the Internet Gaming Database for to add a game to your log.', 'mode7-game-log' ); ?></p>	
+						<p><?php esc_html_e( 'Add a game to your game log.', 'mode7-game-log' ); ?></p>	
 						<div class="game-search-form">
 							
 							<input type="text" id="game-search-input" placeholder="<?php esc_attr_e( 'Enter game name...', 'mode7-game-log' ); ?>" class="regular-text" />
