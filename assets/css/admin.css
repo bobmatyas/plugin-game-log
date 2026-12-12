@@ -76,18 +76,24 @@
 	border-color: #eee;
 	border-radius: 4px;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    margin: auto;
-    padding: 0;
-    width: 90%;
-    max-width: 800px;
-    max-height: 80vh;
-    overflow: hidden;
+	margin: auto;
+	padding: 0;
+	width: min(90vw, 800px);
+	height: 80vh;
+	max-height: 80vh;
+	overflow: hidden;
+}
+
+.game-search-modal[open] {
+	display: flex;
+	flex-direction: column;
 }
 
 .game-search-modal-header {
     padding: 20px;
     border-bottom: 1px solid #ddd;
     display: flex;
+    flex-shrink: 0;
     justify-content: space-between;
     align-items: center;
     background: #f9f9f9;
@@ -111,8 +117,9 @@
 }
 
 .game-search-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
     padding: 20px;
-    max-height: 60vh;
     overflow-y: auto;
 }
 
