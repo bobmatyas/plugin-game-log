@@ -427,6 +427,18 @@ ul.page-numbers {
     box-sizing: border-box;
 }
 
+.game-log-api-instructions {
+	margin-block-start: 1.75rem;
+}
+
+.game-log-api-instructions > summary {
+	text-decoration: underline;
+}
+
+.game-log-api-instructions > summary:hover {
+	cursor: pointer;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .game-stats {

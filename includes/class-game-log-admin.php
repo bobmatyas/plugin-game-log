@@ -125,7 +125,7 @@ class Game_Log_Admin {
 
 		add_settings_section(
 			'game_log_igdb_section',
-			__( 'IGDB API Settings', 'mode7-game-log' ),
+			__( 'IGDB API Credentials', 'mode7-game-log' ),
 			array( $this, 'igdb_section_callback' ),
 			'game_log_settings'
 		);
@@ -151,8 +151,31 @@ class Game_Log_Admin {
 	 * IGDB section callback
 	 */
 	public function igdb_section_callback(): void {
-		echo '<p>' . esc_html__( 'Enter your IGDB API credentials to enable game search functionality.', 'mode7-game-log' ) . '</p>';
-		echo '<p><a href="https://api.igdb.com/" target="_blank">' . esc_html__( 'Get your API credentials from IGDB', 'mode7-game-log' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'In order for the plugin to fetch game covers and titles, you need an IGDB API key. This key is provided free by Twitch. Enter your API credentials below.', 'mode7-game-log' ) . '</p>';
+		echo '<details class="game-log-api-instructions">';
+		echo '<summary>' . esc_html__( 'View detailed instructions on obtaining API credentials', 'mode7-game-log' ) . '</summary>';
+		echo '<ol>';
+		echo '<li>';
+		echo esc_html__( 'Create a new app in the Twitch developer console:', 'mode7-game-log' ) . ' ';
+		echo '<a href="' . esc_url( 'https://dev.twitch.tv/console/apps' ) . '" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console/apps</a>';
+		echo '</li>';
+		echo '<li>' . esc_html__( 'Click "Register Your Application".', 'mode7-game-log' ) . '</li>';
+		echo '<li>';
+		echo esc_html__( 'Enter an OAuth Redirect URL. This can be your website or', 'mode7-game-log' ) . ' ';
+		echo '<code>https://localhost</code>.';
+		echo '</li>';
+		echo '<li>' . esc_html__( 'Select "Website Integration" for the category.', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'For Client Type, select "Confidential".', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Click "Create".', 'mode7-game-log' ) . '</li>';
+		echo '</ol>';
+		echo '<p>' . esc_html__( 'On the next screen, click "Manage" next to the key you created. Then:', 'mode7-game-log' ) . '</p>';
+		echo '<ol>';
+		echo '<li>' . esc_html__( 'Copy the Client ID and save it.', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Click "New Secret".', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Copy the secret and save it.', 'mode7-game-log' ) . '</li>';
+		echo '</ol>';
+		echo '<p>' . esc_html__( 'Enter both below.', 'mode7-game-log' ) . '</p>';
+		echo '</details>';
 	}
 
 	/**
