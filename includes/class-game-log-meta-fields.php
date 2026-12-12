@@ -160,7 +160,11 @@ class Game_Log_Meta_Fields {
 			return '';
 		}
 
-		$parsed = DateTime::createFromFormat( '!Y-m-d', $value );
+		try {
+			$parsed = DateTime::createFromFormat( '!Y-m-d', $value );
+		} catch ( ValueError $e ) {
+			return '';
+		}
 
 		if ( ! $parsed || $parsed->format( 'Y-m-d' ) !== $value ) {
 			return '';
