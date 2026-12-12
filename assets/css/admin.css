@@ -20,7 +20,7 @@
     box-shadow: 0 1px 1px rgba(0,0,0,.04);
 }
 
-.stat-box h3 {
+.stat-box p.stat-count {
     font-size: 2em;
     margin: 0 0 5px 0;
     color: #23282d;
@@ -76,18 +76,24 @@
 	border-color: #eee;
 	border-radius: 4px;
 	box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    margin: auto;
-    padding: 0;
-    width: 90%;
-    max-width: 800px;
-    max-height: 80vh;
-    overflow: hidden;
+	margin: auto;
+	padding: 0;
+	width: min(90vw, 800px);
+	height: 80vh;
+	max-height: 80vh;
+	overflow: hidden;
+}
+
+.game-search-modal[open] {
+	display: flex;
+	flex-direction: column;
 }
 
 .game-search-modal-header {
     padding: 20px;
     border-bottom: 1px solid #ddd;
     display: flex;
+    flex-shrink: 0;
     justify-content: space-between;
     align-items: center;
     background: #f9f9f9;
@@ -111,8 +117,9 @@
 }
 
 .game-search-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
     padding: 20px;
-    max-height: 60vh;
     overflow-y: auto;
 }
 
@@ -133,7 +140,8 @@
 .game-search-form {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-block-start: 20px;
+    margin-block-end: 20px;
 }
 
 .game-search-form input {
@@ -425,6 +433,18 @@ ul.page-numbers {
     border-radius: 3px;
     white-space: nowrap;
     box-sizing: border-box;
+}
+
+.game-log-api-instructions {
+	margin-block-start: 1.75rem;
+}
+
+.game-log-api-instructions > summary {
+	text-decoration: underline;
+}
+
+.game-log-api-instructions > summary:hover {
+	cursor: pointer;
 }
 
 /* Responsive Design */

@@ -93,8 +93,7 @@ class Game_Log_Admin {
 			<div class="game-search-container">
 				<form id="game-search-form" class="game-search-form">
 					<div class="search-field-group">
-						<p><?php esc_html_e( 'Search the Internet Gaming Database for a game to add to your log.', 'mode7-game-log' ); ?></p>
-						<label for="game-search-input"><?php esc_html_e( 'Search for a game:', 'mode7-game-log' ); ?></label>
+						<label for="game-search-input"><?php esc_html_e( 'Add a game to your game log.', 'mode7-game-log' ); ?></label>
 						<div class="search-input-wrapper">
 							<input 
 								type="text" 
@@ -125,7 +124,7 @@ class Game_Log_Admin {
 
 		add_settings_section(
 			'game_log_igdb_section',
-			__( 'IGDB API Settings', 'mode7-game-log' ),
+			__( 'IGDB API Credentials', 'mode7-game-log' ),
 			array( $this, 'igdb_section_callback' ),
 			'game_log_settings'
 		);
@@ -151,8 +150,31 @@ class Game_Log_Admin {
 	 * IGDB section callback
 	 */
 	public function igdb_section_callback(): void {
-		echo '<p>' . esc_html__( 'Enter your IGDB API credentials to enable game search functionality.', 'mode7-game-log' ) . '</p>';
-		echo '<p><a href="https://api.igdb.com/" target="_blank">' . esc_html__( 'Get your API credentials from IGDB', 'mode7-game-log' ) . '</a></p>';
+		echo '<p>' . esc_html__( 'In order for the plugin to fetch game covers and titles, you need an IGDB API key. This key is provided free by Twitch. Enter your API credentials below.', 'mode7-game-log' ) . '</p>';
+		echo '<details class="game-log-api-instructions">';
+		echo '<summary>' . esc_html__( 'View detailed instructions on obtaining API credentials', 'mode7-game-log' ) . '</summary>';
+		echo '<ol>';
+		echo '<li>';
+		echo esc_html__( 'Create a new app in the Twitch developer console:', 'mode7-game-log' ) . ' ';
+		echo '<a href="' . esc_url( 'https://dev.twitch.tv/console/apps' ) . '" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console/apps</a>';
+		echo '</li>';
+		echo '<li>' . esc_html__( 'Click "Register Your Application".', 'mode7-game-log' ) . '</li>';
+		echo '<li>';
+		echo esc_html__( 'Enter an OAuth Redirect URL. This can be your website or', 'mode7-game-log' ) . ' ';
+		echo '<code>https://localhost</code>.';
+		echo '</li>';
+		echo '<li>' . esc_html__( 'Select "Website Integration" for the category.', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'For Client Type, select "Confidential".', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Click "Create".', 'mode7-game-log' ) . '</li>';
+		echo '</ol>';
+		echo '<p>' . esc_html__( 'On the next screen, click "Manage" next to the key you created. Then:', 'mode7-game-log' ) . '</p>';
+		echo '<ol>';
+		echo '<li>' . esc_html__( 'Copy the Client ID and save it.', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Click "New Secret".', 'mode7-game-log' ) . '</li>';
+		echo '<li>' . esc_html__( 'Copy the secret and save it.', 'mode7-game-log' ) . '</li>';
+		echo '</ol>';
+		echo '<p>' . esc_html__( 'Enter both below.', 'mode7-game-log' ) . '</p>';
+		echo '</details>';
 	}
 
 	/**
@@ -243,9 +265,34 @@ class Game_Log_Admin {
 			} else {
 				echo wp_kses_post( $form_html );
 			}
+
+			$this->render_export_section();
 			?>
 
 		</div>
+		<?php
+	}
+
+	/**
+	 * Export instructions shown at the bottom of the settings page.
+	 */
+	public function render_export_section(): void {
+		?>
+		<hr>
+		<h2><?php esc_html_e( 'Exporting Game Log Entries to a New Site', 'mode7-game-log' ); ?></h2>
+		<h3><?php esc_html_e( 'Export on current site:', 'mode7-game-log' ); ?></h3>
+		<ol>
+			<li><?php esc_html_e( 'Go to "Tools -> Export"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Select "Games" as the post type', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Click "Download Export File"', 'mode7-game-log' ); ?></li>
+		</ol>
+		<h3><?php esc_html_e( 'On the new site:', 'mode7-game-log' ); ?></h3>
+		<ol>
+			<li><?php esc_html_e( 'Go to "Tools -> Import"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Select or install the WordPress Importer', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'On the "Import WordPress" screen, select "Import Attachments" and "Change all imported URLs that currently link to the previous site so that they now link to this site"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Click "Submit"', 'mode7-game-log' ); ?></li>
+		</ol>
 		<?php
 	}
 
@@ -270,7 +317,7 @@ class Game_Log_Admin {
 					</div>
 					<div class="game-search-modal-body">
 						<div id="game-search-modal-notice" class="game-search-modal-notice" role="alert" aria-live="polite"></div>
-						<p><?php esc_html_e( 'Search the Internet Gaming Database for to add a game to your log.', 'mode7-game-log' ); ?></p>	
+						<p><?php esc_html_e( 'Add a game to your game log.', 'mode7-game-log' ); ?></p>	
 						<div class="game-search-form">
 							
 							<input type="text" id="game-search-input" placeholder="<?php esc_attr_e( 'Enter game name...', 'mode7-game-log' ); ?>" class="regular-text" />
@@ -310,23 +357,23 @@ class Game_Log_Admin {
 		?>
 		<div class="game-stats">
 			<div class="stat-box">
-				<h3><?php echo esc_html( $total_games ); ?></h3>
+				<p class="stat-count total-games"><?php echo esc_html( $total_games ); ?></p>
 				<p><?php esc_html_e( 'Total Games', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $played ) ); ?></h3>
+				<p class="stat-count games-played"><?php echo esc_html( count( $played ) ); ?></p>
 				<p><?php esc_html_e( 'Played', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $playing ) ); ?></h3>
+				<p class="stat-count games-playing"><?php echo esc_html( count( $playing ) ); ?></p>
 				<p><?php esc_html_e( 'Playing', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $backlog ) ); ?></h3>
+				<p class="stat-count games-backlog"><?php echo esc_html( count( $backlog ) ); ?></p>
 				<p><?php esc_html_e( 'Backlog', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $wishlist ) ); ?></h3>
+				<p class="stat-count games-wishlist"><?php echo esc_html( count( $wishlist ) ); ?></p>
 				<p><?php esc_html_e( 'Wishlist', 'mode7-game-log' ); ?></p>
 			</div>
 		</div>
