@@ -90,6 +90,20 @@ The plugin stores games as WordPress posts, so you can use any WordPress export 
 
 == Changelog ==
 
+= 1.0.8 =
+
+* Require WordPress 7.1 and PHP 8.2. Tested up to WordPress 7.2.
+* Fix Game Status not saving from the block editor sidebar.
+* Move rating, release date, and IGDB ID into a Game Details sidebar panel.
+* Style game lists, pagination, and stat boxes with the active theme's colors.
+* Fix game covers covering titles on small screens.
+* Remove the hover lift from stat boxes.
+* Use paragraphs instead of headings for stat box counts.
+* Keep the Add Game search modal the same size before and after results load.
+* Correct the Add Game search instructions.
+* Document how to get IGDB API credentials and how to export games to another site.
+* Ignore release dates that cannot be parsed.
+
 = 1.0.7 =
 * Tested up to WordPress 7.1.
 
