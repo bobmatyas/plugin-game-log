@@ -4,21 +4,18 @@
 
 .game-log-stats-block-editor {
     padding: 20px;
-    border: 2px dashed #ccd0d4;
+    border: 2px dashed;
     border-radius: 8px;
-    background: #f9f9f9;
     text-align: center;
 }
 
 .game-log-stats-block-editor h3 {
     margin: 0 0 10px 0;
-    color: #23282d;
     font-size: 18px;
 }
 
 .game-log-stats-block-editor p {
     margin: 0 0 20px 0;
-    color: #666;
     font-style: italic;
 }
 

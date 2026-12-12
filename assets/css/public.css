@@ -10,12 +10,10 @@
 /* Pattern Title Styling */
 .block-editor-block-patterns-list__item-title {
     font-weight: 600;
-    color: #1e1e1e;
 }
 
 /* Pattern Description Styling */
 .block-editor-block-patterns-list__item-description {
-    color: #757575;
     font-size: 13px;
     margin-top: 4px;
 }
