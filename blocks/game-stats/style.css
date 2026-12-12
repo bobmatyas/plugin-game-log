@@ -31,7 +31,7 @@
 
 .game-log-stats-block .stat-box p {
     margin: 0;
-    color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 70%, transparent);
+    color: color-mix(in srgb, currentColor 70%, transparent);
     font-size: 14px;
     font-weight: 500;
     text-transform: uppercase;
