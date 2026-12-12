@@ -358,23 +358,23 @@ class Game_Log_Admin {
 		?>
 		<div class="game-stats">
 			<div class="stat-box">
-				<h3><?php echo esc_html( $total_games ); ?></h3>
+				<p class="stat-count total-games"><?php echo esc_html( $total_games ); ?></p>
 				<p><?php esc_html_e( 'Total Games', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $played ) ); ?></h3>
+				<p class="stat-count games-played"><?php echo esc_html( count( $played ) ); ?></p>
 				<p><?php esc_html_e( 'Played', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $playing ) ); ?></h3>
+				<p class="stat-count games-playing"><?php echo esc_html( count( $playing ) ); ?></p>
 				<p><?php esc_html_e( 'Playing', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $backlog ) ); ?></h3>
+				<p class="stat-count games-backlog"><?php echo esc_html( count( $backlog ) ); ?></p>
 				<p><?php esc_html_e( 'Backlog', 'mode7-game-log' ); ?></p>
 			</div>
 			<div class="stat-box">
-				<h3><?php echo esc_html( count( $wishlist ) ); ?></h3>
+				<p class="stat-count games-wishlist"><?php echo esc_html( count( $wishlist ) ); ?></p>
 				<p><?php esc_html_e( 'Wishlist', 'mode7-game-log' ); ?></p>
 			</div>
 		</div>

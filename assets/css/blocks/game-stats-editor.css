@@ -36,11 +36,14 @@
     box-shadow: 0 1px 3px color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 15%, transparent);
 }
 
-.stats-preview .stat-box h4 {
+.stats-preview .stat-box p.stat-count {
     font-size: 1.5em;
     margin: 0 0 5px 0;
     color: currentColor;
     font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .stats-preview .stat-box p {

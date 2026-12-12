@@ -49,23 +49,23 @@
 					el('p', {}, __('This block will display your game collection statistics on the frontend.', 'mode7-game-log')),
 					el('div', { className: 'stats-preview' },
 						showTotal && el('div', { className: 'stat-box' },
-							el('h4', {}, '--'),
+							el('p', { className: 'stat-count total-games' }, '--'),
 							el('p', {}, __('Total Games', 'mode7-game-log'))
 						),
 						showPlayed && el('div', { className: 'stat-box' },
-							el('h4', {}, '--'),
+							el('p', { className: 'stat-count games-played' }, '--'),
 							el('p', {}, __('Played', 'mode7-game-log'))
 						),
 						showPlaying && el('div', { className: 'stat-box' },
-							el('h4', {}, '--'),
+							el('p', { className: 'stat-count games-playing' }, '--'),
 							el('p', {}, __('Playing', 'mode7-game-log'))
 						),
 						showBacklog && el('div', { className: 'stat-box' },
-							el('h4', {}, '--'),
+							el('p', { className: 'stat-count games-backlog' }, '--'),
 							el('p', {}, __('Backlog', 'mode7-game-log'))
 						),
 						showWishlist && el('div', { className: 'stat-box' },
-							el('h4', {}, '--'),
+							el('p', { className: 'stat-count games-wishlist' }, '--'),
 							el('p', {}, __('Wishlist', 'mode7-game-log'))
 						)
 					)

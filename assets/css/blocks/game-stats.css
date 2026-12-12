@@ -19,12 +19,14 @@
     box-shadow: 0 2px 4px color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 15%, transparent);
 }
 
-.game-log-stats-block .stat-box h3 {
+.game-log-stats-block .stat-box p.stat-count {
     font-size: 2.5em;
     margin: 0 0 8px 0;
     color: currentColor;
     font-weight: 700;
     line-height: 1;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .game-log-stats-block .stat-box p {
@@ -70,7 +72,7 @@
         padding: 15px;
     }
     
-    .game-log-stats-block .stat-box h3 {
+    .game-log-stats-block .stat-box p.stat-count {
         font-size: 2em;
     }
 }
