@@ -4,6 +4,8 @@
  * Plugin URI: https://www.bobmatyas.com
  * Description: A WordPress plugin to track video games you've played, are playing, or want to play using IGDB.com database.
  * Version: 1.0.8
+ * Requires at least: 7.1
+ * Requires PHP: 8.2
  * Author: Bob Matyas
  * License: GPL v2 or later
  * Text Domain: mode7-game-log
