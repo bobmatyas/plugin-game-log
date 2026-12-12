@@ -28,7 +28,6 @@
 }
 
 .game__log__container__game figure {
-	background-color: #ccc;
 	margin-block-end: 0; /* resets built-in WP style */
 }
 
@@ -97,7 +96,6 @@
     grid-column: 1 / -1;
     text-align: center;
     padding: 40px 20px;
-    color: #666;
 }
 
 /* Responsive Design */
