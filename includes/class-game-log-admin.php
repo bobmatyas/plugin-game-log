@@ -266,9 +266,34 @@ class Game_Log_Admin {
 			} else {
 				echo wp_kses_post( $form_html );
 			}
+
+			$this->render_export_section();
 			?>
 
 		</div>
+		<?php
+	}
+
+	/**
+	 * Export instructions shown at the bottom of the settings page.
+	 */
+	public function render_export_section(): void {
+		?>
+		<hr>
+		<h2><?php esc_html_e( 'Exporting Game Log Entries to a New Site', 'mode7-game-log' ); ?></h2>
+		<h3><?php esc_html_e( 'Export on current site:', 'mode7-game-log' ); ?></h3>
+		<ol>
+			<li><?php esc_html_e( 'Go to "Tools -> Export"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Select "Games" as the post type', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Click "Download Export File"', 'mode7-game-log' ); ?></li>
+		</ol>
+		<h3><?php esc_html_e( 'On the new site:', 'mode7-game-log' ); ?></h3>
+		<ol>
+			<li><?php esc_html_e( 'Go to "Tools -> Import"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Select or install the WordPress Importer', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'On the "Import WordPress" screen, select "Import Attachments" and "Change all imported URLs that currently link to the previous site so that they now link to this site"', 'mode7-game-log' ); ?></li>
+			<li><?php esc_html_e( 'Click "Submit"', 'mode7-game-log' ); ?></li>
+		</ol>
 		<?php
 	}
 
