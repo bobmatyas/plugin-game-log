@@ -63,12 +63,18 @@
 
 
 /* Query Pagination Styles */
-.game__log__container .wp-block-query-pagination {
+.game__log__container .wp-block-query-pagination,
+.game__log__container .wp-block-query-pagination .block-editor-inner-blocks,
+.game__log__container .wp-block-query-pagination .block-editor-block-list__layout {
     grid-column: 1 / -1;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
+    flex-wrap: wrap;
+}
+
+.game__log__container .wp-block-query-pagination {
     margin-top: 30px;
     padding: 20px 0;
 }
@@ -79,8 +85,9 @@
     gap: 10px;
 }
 
-.game__log__container .wp-block-query-pagination a,
-.game__log__container .wp-block-query-pagination span {
+.game__log__container .wp-block-query-pagination-previous,
+.game__log__container .wp-block-query-pagination-next,
+.game__log__container .wp-block-query-pagination-numbers .page-numbers {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -94,7 +101,18 @@
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.game__log__container .wp-block-query-pagination a:hover {
+/* The editor wraps Previous/Next labels in spans. Keep those labels unboxed. */
+.game__log__container .wp-block-query-pagination-previous span,
+.game__log__container .wp-block-query-pagination-next span {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.game__log__container .wp-block-query-pagination-previous:hover,
+.game__log__container .wp-block-query-pagination-next:hover,
+.game__log__container .wp-block-query-pagination-numbers a.page-numbers:hover {
     background: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 12%, transparent);
     border-color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 45%, transparent);
 }
@@ -102,6 +120,12 @@
 .game__log__container .wp-block-query-pagination .current {
     background: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 18%, transparent);
     border-color: color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 55%, transparent);
+}
+
+.game__log__container .wp-block-query-pagination-numbers .page-numbers.dots {
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
 }
 
 /* No Results Styles */
