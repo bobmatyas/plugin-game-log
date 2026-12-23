@@ -416,26 +416,20 @@ tr:hover .game-checkbox {
     color: #666;
 }
 
-ul.page-numbers {
+.game-log-list ul.page-numbers {
 	display: flex;
-	gap: 10px
+	align-items: center;
+	gap: 10px;
+	list-style: none;
+	margin: 16px 0 0;
+	padding: 0;
 }
 
-.page-numbers .current {
-    display: inline-block;
-    text-decoration: none;
-    font-size: 13px;
-    line-height: 2.15384615;
-    min-height: 30px;
-    margin: 0;
-    padding: 0 10px;
-    cursor: pointer;
-    border-width: 1px;
-    border-style: solid;
-    -webkit-appearance: none;
-    border-radius: 3px;
-    white-space: nowrap;
-    box-sizing: border-box;
+.game-log-list .page-numbers.current {
+	cursor: default;
+	background: #f0f0f1;
+	border-color: #c3c4c7;
+	color: #1d2327;
 }
 
 .game-log-api-instructions {
@@ -484,12 +478,4 @@ ul.page-numbers {
 	.game-filters input[type="text"], .game-filters select, .game-search-form input {
 		min-width: 100%;
 	}
-}
-
-@media (max-width: 782px) {
-    .page-numbers .current {
-        padding: 0 14px;
-        line-height: 2.71428571;
-        font-size: 14px;
-    }
 }

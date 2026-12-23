@@ -559,6 +559,7 @@ class Game_Log_Admin {
 				$pagination_links = str_replace( ' class="next page-numbers"', ' class="button next page-numbers"', $pagination_links );
 				$pagination_links = str_replace( ' class="prev page-numbers"', ' class="button prev page-numbers"', $pagination_links );
 				$pagination_links = str_replace( '<a class="page-numbers"', '<a class="button page-numbers"', $pagination_links );
+				$pagination_links = str_replace( '<span aria-current="page" class="page-numbers current">', '<span aria-current="page" class="button page-numbers current">', $pagination_links );
 			}
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $pagination_links;
