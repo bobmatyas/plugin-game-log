@@ -304,7 +304,7 @@ class Game_Log_Admin {
 		<div class="wrap">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Mode7 Game Log', 'mode7-game-log' ); ?></h1>
 			<div class="game-log-add-holder">
-				<button type="button" class="page-title-action button button-primary" id="search-games-btn"><?php esc_html_e( 'Add A Game', 'mode7-game-log' ); ?></button>
+				<button type="button" class="page-title-action button button-primary" id="search-games-btn"><?php esc_html_e( 'Add Game', 'mode7-game-log' ); ?></button>
 			</div>
 			<hr class="wp-header-end">
 			
