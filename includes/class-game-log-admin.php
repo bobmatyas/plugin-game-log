@@ -304,7 +304,7 @@ class Game_Log_Admin {
 		<div class="wrap">
 			<h1 class="wp-heading-inline"><?php esc_html_e( 'Mode7 Game Log', 'mode7-game-log' ); ?></h1>
 			<div class="game-log-add-holder">
-				<button type="button" class="page-title-action button button-primary" id="search-games-btn"><?php esc_html_e( 'Add A Game', 'mode7-game-log' ); ?></button>
+				<button type="button" class="page-title-action button button-primary" id="search-games-btn"><?php esc_html_e( 'Add Game', 'mode7-game-log' ); ?></button>
 			</div>
 			<hr class="wp-header-end">
 			
@@ -492,12 +492,13 @@ class Game_Log_Admin {
 						$games->the_post();
 						?>
 						<?php
-						$game_id      = get_the_ID();
-						$rating       = get_post_meta( $game_id, '_game_rating', true );
-						$release_date = get_post_meta( $game_id, '_game_release_date', true );
-						$platforms    = get_post_meta( $game_id, '_game_platforms', true );
-						$status_terms = get_the_terms( $game_id, 'game_status' );
-						$status       = ! empty( $status_terms ) ? $status_terms[0]->name : '';
+						$game_id         = get_the_ID();
+						$rating          = get_post_meta( $game_id, '_game_rating', true );
+						$release_date    = get_post_meta( $game_id, '_game_release_date', true );
+						$platforms       = get_post_meta( $game_id, '_game_platforms', true );
+						$status_terms    = get_the_terms( $game_id, 'game_status' );
+						$status          = ! empty( $status_terms ) ? $status_terms[0]->name : '';
+						$delete_confirm = esc_js( __( 'Are you sure you want to delete this game?', 'mode7-game-log' ) );
 						?>
 						<tr>
 							<th class="check-column">
@@ -520,7 +521,7 @@ class Game_Log_Admin {
 							<td data-colname="<?php esc_attr_e( 'Release Date', 'mode7-game-log' ); ?>"><?php echo $release_date ? esc_html( gmdate( 'M j, Y', strtotime( $release_date ) ) ) : '-'; ?></td>
 							<td data-colname="<?php esc_attr_e( 'Actions', 'mode7-game-log' ); ?>">
 								<a href="<?php echo esc_url( get_edit_post_link( $game_id ) ); ?>" class="button button-small"><?php esc_html_e( 'Edit', 'mode7-game-log' ); ?></a>
-								<a href="<?php echo esc_url( get_delete_post_link( $game_id ) ); ?>" class="button button-small" onclick="return confirm('Are you sure you want to delete this game?' ); ?>')"><?php esc_html_e( 'Delete', 'mode7-game-log' ); ?></a>
+								<a href="<?php echo esc_url( get_delete_post_link( $game_id ) ); ?>" class="button button-small" onclick="return confirm('<?php echo esc_attr( $delete_confirm ); ?>');"><?php esc_html_e( 'Delete', 'mode7-game-log' ); ?></a>
 							</td>
 						</tr>
 					<?php endwhile; ?>
@@ -558,6 +559,7 @@ class Game_Log_Admin {
 				$pagination_links = str_replace( ' class="next page-numbers"', ' class="button next page-numbers"', $pagination_links );
 				$pagination_links = str_replace( ' class="prev page-numbers"', ' class="button prev page-numbers"', $pagination_links );
 				$pagination_links = str_replace( '<a class="page-numbers"', '<a class="button page-numbers"', $pagination_links );
+				$pagination_links = str_replace( '<span aria-current="page" class="page-numbers current">', '<span aria-current="page" class="button page-numbers current">', $pagination_links );
 			}
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $pagination_links;
@@ -605,7 +607,7 @@ class Game_Log_Admin {
 		$screen = get_current_screen();
 
 		// Only show on our admin pages.
-		if ( ! $screen || ! in_array( $screen->id, array( 'game', 'edit-game', 'toplevel_page_mode7-game-log', 'mode7-game-log_page_mode7-game-log-settings' ), true ) ) {
+		if ( ! $screen || ! in_array( $screen->id, array( 'game', 'edit-game', 'toplevel_page_mode7-game-log', 'mode7-game-log_page_mode7-game-log-add', 'mode7-game-log_page_mode7-game-log-settings' ), true ) ) {
 			return;
 		}
 

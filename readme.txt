@@ -4,11 +4,11 @@ Tags: games, gaming, video games, game tracking,
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A  plugin for tracking video games you've played, are currently playing, or want to play.
+A plugin for tracking video games you've played, are currently playing, or want to play.
 
 == Description ==
 
@@ -88,7 +88,21 @@ The plugin stores games as WordPress posts, so you can use any WordPress export 
 
 == Screenshots ==
 
+1. Search IGDB and add a game from the Add Game screen.
+2. Played and wishlist games on the public Game Log page.
+3. Collection stats and currently playing games on the public Game Log page.
+
 == Changelog ==
+
+= 1.0.9 =
+
+* Hide the extra Title label on the mobile admin game list.
+* Change the All Games button text from "Add A Game" to "Add Game".
+* Add spacing between the search field and Search button on the mobile Add Game page.
+* Make Previous and Next pagination buttons the same height as the page numbers.
+* Keep pagination on the current game list section instead of jumping to the top of the page.
+* Add a WordPress.org Playground preview.
+* Add WordPress.org screenshots.
 
 = 1.0.8 =
 

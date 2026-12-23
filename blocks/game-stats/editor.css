@@ -17,6 +17,7 @@
 .game-log-stats-block-editor p {
     margin: 0 0 20px 0;
     font-style: italic;
+    font-size: 85%;
 }
 
 .stats-preview {

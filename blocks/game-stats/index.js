@@ -46,26 +46,26 @@
 				),
 				el('div', { className: 'game-log-stats-block-editor' },
 					el('h3', {}, __('Game Statistics', 'mode7-game-log')),
-					el('p', {}, __('This block will display your game collection statistics on the frontend.', 'mode7-game-log')),
+					el('p', {}, __('This block will display your game collection statistics on the frontend. Numbers used here are for example only.', 'mode7-game-log')),
 					el('div', { className: 'stats-preview' },
 						showTotal && el('div', { className: 'stat-box' },
-							el('p', { className: 'stat-count total-games' }, '--'),
+							el('p', { className: 'stat-count total-games' }, '24'),
 							el('p', {}, __('Total Games', 'mode7-game-log'))
 						),
 						showPlayed && el('div', { className: 'stat-box' },
-							el('p', { className: 'stat-count games-played' }, '--'),
+							el('p', { className: 'stat-count games-played' }, '8'),
 							el('p', {}, __('Played', 'mode7-game-log'))
 						),
 						showPlaying && el('div', { className: 'stat-box' },
-							el('p', { className: 'stat-count games-playing' }, '--'),
+							el('p', { className: 'stat-count games-playing' }, '3'),
 							el('p', {}, __('Playing', 'mode7-game-log'))
 						),
 						showBacklog && el('div', { className: 'stat-box' },
-							el('p', { className: 'stat-count games-backlog' }, '--'),
+							el('p', { className: 'stat-count games-backlog' }, '7'),
 							el('p', {}, __('Backlog', 'mode7-game-log'))
 						),
 						showWishlist && el('div', { className: 'stat-box' },
-							el('p', { className: 'stat-count games-wishlist' }, '--'),
+							el('p', { className: 'stat-count games-wishlist' }, '6'),
 							el('p', {}, __('Wishlist', 'mode7-game-log'))
 						)
 					)
