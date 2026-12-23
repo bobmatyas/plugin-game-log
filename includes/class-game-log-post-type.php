@@ -23,6 +23,7 @@ class Game_Log_Post_Type {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'pre_get_posts', array( $this, 'block_public_game_listing_query' ) );
 		add_action( 'template_redirect', array( $this, 'disable_public_game_views' ) );
 		add_filter( 'wp_sitemaps_post_types', array( $this, 'exclude_game_from_sitemap' ) );
 	}
@@ -83,19 +84,73 @@ class Game_Log_Post_Type {
 	}
 
 	/**
-	 * Block public single-game and archive views.
+	 * Prevent the main query from loading games for public listing URLs.
+	 *
+	 * Feed templates print queried posts even after a 404 status, so the main
+	 * query is emptied before those templates run. Query Loop blocks use a
+	 * secondary query and are left unchanged.
+	 *
+	 * @param WP_Query $query Main or secondary query.
+	 */
+	public function block_public_game_listing_query( WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+
+		if ( ! $this->query_requests_games( $query ) ) {
+			return;
+		}
+
+		$query->set( 'post__in', array( 0 ) );
+		$query->set_404();
+		status_header( 404 );
+		nocache_headers();
+	}
+
+	/**
+	 * Block public single-game, archive, and direct listing views.
 	 *
 	 * Games are displayed through the Game Log page Query Loop, which uses a
 	 * secondary query and is unaffected by this main-query check.
 	 */
 	public function disable_public_game_views(): void {
-		if ( is_singular( 'game' ) || is_post_type_archive( 'game' ) ) {
+		if ( is_singular( 'game' ) || is_post_type_archive( 'game' ) || $this->is_public_game_listing() ) {
 			global $wp_query;
 
 			$wp_query->set_404();
 			status_header( 404 );
 			nocache_headers();
 		}
+	}
+
+	/**
+	 * Whether the main query is a public game listing.
+	 *
+	 * With archives disabled, `/?post_type=game` still queries games and is
+	 * not reported as a post type archive.
+	 *
+	 * @return bool True when the main query is listing games.
+	 */
+	private function is_public_game_listing(): bool {
+		global $wp_query;
+
+		return $wp_query instanceof WP_Query && $this->query_requests_games( $wp_query );
+	}
+
+	/**
+	 * Whether a query is requesting game posts.
+	 *
+	 * @param WP_Query $query Query to inspect.
+	 * @return bool True when the query post type includes games.
+	 */
+	private function query_requests_games( WP_Query $query ): bool {
+		$post_type = $query->get( 'post_type' );
+
+		if ( is_array( $post_type ) ) {
+			return in_array( 'game', $post_type, true );
+		}
+
+		return 'game' === $post_type;
 	}
 
 	/**

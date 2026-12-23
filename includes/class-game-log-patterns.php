@@ -19,13 +19,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Game_Log_Patterns {
 
 	/**
+	 * Resolved anchors for game Query blocks, keyed by query ID.
+	 *
+	 * Pagination renders before its parent Query block, so the parent anchor
+	 * is recorded from block data before inner blocks are rendered.
+	 *
+	 * @var array<int, string>
+	 */
+	private array $query_anchors = array();
+
+	/**
 	 * Constructor
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_patterns' ) );
 		add_action( 'init', array( $this, 'register_pattern_category' ) );
+		add_filter( 'render_block_data', array( $this, 'remember_game_query_anchor' ) );
 		add_filter( 'render_block', array( $this, 'add_game_query_anchor' ), 10, 2 );
 		add_filter( 'render_block', array( $this, 'add_pagination_anchor' ), 10, 3 );
+	}
+
+	/**
+	 * Remember the anchor a game Query block will use.
+	 *
+	 * @param array $parsed_block Parsed block data.
+	 * @return array Unmodified block data.
+	 */
+	public function remember_game_query_anchor( array $parsed_block ): array {
+		if ( 'core/query' !== ( $parsed_block['blockName'] ?? '' ) ) {
+			return $parsed_block;
+		}
+
+		$attrs    = $parsed_block['attrs'] ?? array();
+		$query_id = isset( $attrs['queryId'] ) ? absint( $attrs['queryId'] ) : 0;
+		$anchor   = $this->get_query_anchor( $attrs );
+
+		if ( $query_id && '' !== $anchor ) {
+			$this->query_anchors[ $query_id ] = $anchor;
+		}
+
+		return $parsed_block;
 	}
 
 	/**
@@ -115,9 +148,10 @@ class Game_Log_Patterns {
 			return $block_content;
 		}
 
-		$anchor = $this->get_query_anchor(
+		$query_id = absint( $instance->context['queryId'] ?? 0 );
+		$anchor   = $this->query_anchors[ $query_id ] ?? $this->get_query_anchor(
 			array(
-				'queryId' => $instance->context['queryId'] ?? 0,
+				'queryId' => $query_id,
 				'query'   => $instance->context['query'] ?? array(),
 			)
 		);
@@ -157,6 +191,11 @@ class Game_Log_Patterns {
 
 		if ( ! $is_game_query ) {
 			return '';
+		}
+
+		$configured_anchor = $attrs['anchor'] ?? '';
+		if ( is_string( $configured_anchor ) && '' !== $configured_anchor ) {
+			return $configured_anchor;
 		}
 
 		$query_id = isset( $attrs['queryId'] ) ? absint( $attrs['queryId'] ) : 0;
@@ -227,7 +266,8 @@ class Game_Log_Patterns {
 			$url = '';
 		}
 
-		return esc_url( $url . '#' . $anchor );
+		// set_attribute() escapes href values, so keep this URL unescaped.
+		return $url . '#' . $anchor;
 	}
 
 	/**
