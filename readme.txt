@@ -8,7 +8,7 @@ Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A  plugin for tracking video games you've played, are currently playing, or want to play.
+A plugin for tracking video games you've played, are currently playing, or want to play.
 
 == Description ==
 
