@@ -19,6 +19,10 @@
 }
 
 /* Game Log Pattern Styles */
+.game__log__container[id] {
+	scroll-margin-top: 6rem;
+}
+
 .game__log__container__game {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
