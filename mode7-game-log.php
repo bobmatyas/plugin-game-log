@@ -3,7 +3,7 @@
  * Plugin Name: Mode7 Game Log
  * Plugin URI: https://www.bobmatyas.com
  * Description: A WordPress plugin to track video games you've played, are playing, or want to play using IGDB.com database.
- * Version: 1.0.8
+ * Version: 1.0.9
  * Requires at least: 7.1
  * Requires PHP: 8.2
  * Author: Bob Matyas
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'GAME_LOG_VERSION', '1.0.8' );
+define( 'GAME_LOG_VERSION', '1.0.9' );
 define( 'GAME_LOG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAME_LOG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAME_LOG_PLUGIN_FILE', __FILE__ );
