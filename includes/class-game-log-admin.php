@@ -606,7 +606,7 @@ class Game_Log_Admin {
 		$screen = get_current_screen();
 
 		// Only show on our admin pages.
-		if ( ! $screen || ! in_array( $screen->id, array( 'game', 'edit-game', 'toplevel_page_mode7-game-log', 'mode7-game-log_page_mode7-game-log-settings' ), true ) ) {
+		if ( ! $screen || ! in_array( $screen->id, array( 'game', 'edit-game', 'toplevel_page_mode7-game-log', 'mode7-game-log_page_mode7-game-log-add', 'mode7-game-log_page_mode7-game-log-settings' ), true ) ) {
 			return;
 		}
 
