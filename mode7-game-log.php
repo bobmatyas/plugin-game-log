@@ -20,6 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define plugin constants.
 define( 'GAME_LOG_VERSION', '1.0.9' );
+define( 'GAME_LOG_REWRITE_VERSION', '3' );
 define( 'GAME_LOG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GAME_LOG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GAME_LOG_PLUGIN_FILE', __FILE__ );
@@ -46,6 +47,22 @@ function game_log_init() {
 add_action( 'plugins_loaded', 'game_log_init' );
 
 /**
+ * Flush rewrite rules once after public game URLs are removed.
+ *
+ * Existing installs keep stored rewrite rules until they are flushed, so leftover
+ * /game/ and /game-status/ routes need a one-time refresh after this change.
+ */
+function game_log_maybe_flush_rewrite_rules(): void {
+	if ( get_option( 'game_log_rewrite_version' ) === GAME_LOG_REWRITE_VERSION ) {
+		return;
+	}
+
+	flush_rewrite_rules();
+	update_option( 'game_log_rewrite_version', GAME_LOG_REWRITE_VERSION );
+}
+add_action( 'init', 'game_log_maybe_flush_rewrite_rules', 20 );
+
+/**
  * Plugin activation hook.
  */
 function game_log_activate() {
@@ -65,6 +82,7 @@ function game_log_activate() {
 
 	// Flush rewrite rules.
 	flush_rewrite_rules();
+	update_option( 'game_log_rewrite_version', GAME_LOG_REWRITE_VERSION );
 
 	// Create default terms.
 	$taxonomy->create_default_terms();

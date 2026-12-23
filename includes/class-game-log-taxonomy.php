@@ -23,6 +23,8 @@ class Game_Log_Taxonomy {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_taxonomy' ) );
+		add_action( 'template_redirect', array( $this, 'disable_public_status_views' ) );
+		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'exclude_status_from_sitemap' ) );
 	}
 
 	/**
@@ -57,20 +59,46 @@ class Game_Log_Taxonomy {
 			'description'        => __( 'Game status taxonomy for organizing games', 'mode7-game-log' ),
 			'hierarchical'       => true,
 			'public'             => true,
+			// Query Loop tax filters only apply to viewable taxonomies.
 			'publicly_queryable' => true,
 			'show_ui'            => true,
 			'show_in_menu'       => true,
-			'show_in_nav_menus'  => true,
+			'show_in_nav_menus'  => false,
 			'show_in_rest'       => true,
 			'rest_base'          => 'game-status',
 			'show_tagcloud'      => false,
 			'show_in_quick_edit' => true,
 			'show_admin_column'  => true,
 			'query_var'          => true,
-			'rewrite'            => array( 'slug' => 'game-status' ),
+			'rewrite'            => false,
 		);
 
 		register_taxonomy( 'game_status', array( 'game' ), $args );
+	}
+
+	/**
+	 * Block public game status archive views.
+	 */
+	public function disable_public_status_views(): void {
+		if ( is_tax( 'game_status' ) ) {
+			global $wp_query;
+
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+		}
+	}
+
+	/**
+	 * Keep game statuses out of the XML sitemap.
+	 *
+	 * @param array $taxonomies Taxonomies included in the sitemap.
+	 * @return array Filtered taxonomies.
+	 */
+	public function exclude_status_from_sitemap( array $taxonomies ): array {
+		unset( $taxonomies['game_status'] );
+
+		return $taxonomies;
 	}
 	/**
 	 * Create default terms for game status

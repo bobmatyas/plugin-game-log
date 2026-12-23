@@ -23,6 +23,8 @@ class Game_Log_Post_Type {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
+		add_action( 'template_redirect', array( $this, 'disable_public_game_views' ) );
+		add_filter( 'wp_sitemaps_post_types', array( $this, 'exclude_game_from_sitemap' ) );
 	}
 
 	/**
@@ -57,23 +59,54 @@ class Game_Log_Post_Type {
 		);
 
 		$args = array(
-			'labels'             => $labels,
-			'public'             => true,
-			'publicly_queryable' => true,
-			'show_ui'            => true,
-			'show_in_menu'       => false, // We'll add it to our custom menu.
-			'query_var'          => true,
-			'rewrite'            => array( 'slug' => 'game' ),
-			'capability_type'    => 'post',
-			'has_archive'        => true,
-			'hierarchical'       => false,
-			'menu_position'      => null,
-			'menu_icon'          => 'dashicons-games',
-			'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'tags' ),
-			'show_in_rest'       => true,
-			'rest_base'          => 'games',
+			'labels'              => $labels,
+			'public'              => true,
+			// Query Loop only lists viewable post types, so games stay queryable.
+			'publicly_queryable'  => true,
+			'exclude_from_search' => true,
+			'show_ui'             => true,
+			'show_in_menu'        => false, // We'll add it to our custom menu.
+			'show_in_nav_menus'   => false,
+			'query_var'           => true,
+			'rewrite'             => false,
+			'capability_type'     => 'post',
+			'has_archive'         => false,
+			'hierarchical'        => false,
+			'menu_position'       => null,
+			'menu_icon'           => 'dashicons-games',
+			'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields', 'tags' ),
+			'show_in_rest'        => true,
+			'rest_base'           => 'games',
 		);
 
 		register_post_type( 'game', $args );
+	}
+
+	/**
+	 * Block public single-game and archive views.
+	 *
+	 * Games are displayed through the Game Log page Query Loop, which uses a
+	 * secondary query and is unaffected by this main-query check.
+	 */
+	public function disable_public_game_views(): void {
+		if ( is_singular( 'game' ) || is_post_type_archive( 'game' ) ) {
+			global $wp_query;
+
+			$wp_query->set_404();
+			status_header( 404 );
+			nocache_headers();
+		}
+	}
+
+	/**
+	 * Keep games out of the XML sitemap.
+	 *
+	 * @param array $post_types Post types included in the sitemap.
+	 * @return array Filtered post types.
+	 */
+	public function exclude_game_from_sitemap( array $post_types ): array {
+		unset( $post_types['game'] );
+
+		return $post_types;
 	}
 }
