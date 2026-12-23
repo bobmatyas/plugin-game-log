@@ -492,12 +492,13 @@ class Game_Log_Admin {
 						$games->the_post();
 						?>
 						<?php
-						$game_id      = get_the_ID();
-						$rating       = get_post_meta( $game_id, '_game_rating', true );
-						$release_date = get_post_meta( $game_id, '_game_release_date', true );
-						$platforms    = get_post_meta( $game_id, '_game_platforms', true );
-						$status_terms = get_the_terms( $game_id, 'game_status' );
-						$status       = ! empty( $status_terms ) ? $status_terms[0]->name : '';
+						$game_id         = get_the_ID();
+						$rating          = get_post_meta( $game_id, '_game_rating', true );
+						$release_date    = get_post_meta( $game_id, '_game_release_date', true );
+						$platforms       = get_post_meta( $game_id, '_game_platforms', true );
+						$status_terms    = get_the_terms( $game_id, 'game_status' );
+						$status          = ! empty( $status_terms ) ? $status_terms[0]->name : '';
+						$delete_confirm = esc_js( __( 'Are you sure you want to delete this game?', 'mode7-game-log' ) );
 						?>
 						<tr>
 							<th class="check-column">
@@ -520,7 +521,7 @@ class Game_Log_Admin {
 							<td data-colname="<?php esc_attr_e( 'Release Date', 'mode7-game-log' ); ?>"><?php echo $release_date ? esc_html( gmdate( 'M j, Y', strtotime( $release_date ) ) ) : '-'; ?></td>
 							<td data-colname="<?php esc_attr_e( 'Actions', 'mode7-game-log' ); ?>">
 								<a href="<?php echo esc_url( get_edit_post_link( $game_id ) ); ?>" class="button button-small"><?php esc_html_e( 'Edit', 'mode7-game-log' ); ?></a>
-								<a href="<?php echo esc_url( get_delete_post_link( $game_id ) ); ?>" class="button button-small" onclick="return confirm('Are you sure you want to delete this game?' ); ?>')"><?php esc_html_e( 'Delete', 'mode7-game-log' ); ?></a>
+								<a href="<?php echo esc_url( get_delete_post_link( $game_id ) ); ?>" class="button button-small" onclick="return confirm('<?php echo esc_attr( $delete_confirm ); ?>');"><?php esc_html_e( 'Delete', 'mode7-game-log' ); ?></a>
 							</td>
 						</tr>
 					<?php endwhile; ?>
