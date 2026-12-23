@@ -155,6 +155,9 @@
 }
 
 .search-input-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	margin-block-start: 10px;
 }
 
@@ -471,6 +474,11 @@ ul.page-numbers {
     }
 	.game-filters {
 		flex-direction: column;
+	}
+
+	.search-input-wrapper {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 
 	.game-filters input[type="text"], .game-filters select, .game-search-form input {
