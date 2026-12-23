@@ -1,0 +1,46 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "meta": {
+        "title": "Mode7 Game Log Preview",
+        "description": "Install Mode7 Game Log, seed a sample collection, and open the public game log.",
+        "author": "bobmatyas",
+        "categories": [
+            "demo",
+            "plugin"
+        ]
+    },
+    "landingPage": "/game-log/",
+    "login": true,
+    "preferredVersions": {
+        "php": "8.3",
+        "wp": "latest"
+    },
+    "features": {
+        "networking": true
+    },
+    "siteOptions": {
+        "blogname": "Mode7 Game Log Demo",
+        "blogdescription": "Track the games you play, finish, and want to play."
+    },
+    "steps": [
+        {
+            "step": "login",
+            "username": "admin"
+        },
+        {
+            "step": "installPlugin",
+            "pluginData": {
+                "resource": "wordpress.org/plugins",
+                "slug": "mode7-game-log"
+            },
+            "options": {
+                "activate": true
+            },
+            "ifAlreadyInstalled": "skip"
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nrequire_once ABSPATH . 'wp-admin/includes/plugin.php';\nrequire_once ABSPATH . 'wp-admin/includes/file.php';\nrequire_once ABSPATH . 'wp-admin/includes/image.php';\nrequire_once ABSPATH . 'wp-admin/includes/media.php';\n\n$plugin = 'mode7-game-log/mode7-game-log.php';\nif ( file_exists( WP_PLUGIN_DIR . '/' . $plugin ) && ! is_plugin_active( $plugin ) ) {\n\tactivate_plugin( $plugin );\n}\n\nif ( ! class_exists( 'Game_Log_Taxonomy' ) || ! class_exists( 'Game_Log_Default_Page' ) ) {\n\treturn;\n}\n\n$taxonomy = new Game_Log_Taxonomy();\n$taxonomy->create_default_terms();\n\n$default_page = new Game_Log_Default_Page();\nif ( ! $default_page->page_exists() ) {\n\t$default_page->generate_default_page();\n}\n\nupdate_option( 'blogname', 'Mode7 Game Log Demo' );\nupdate_option( 'blogdescription', 'Track the games you play, finish, and want to play.' );\nupdate_option( 'permalink_structure', '/%postname%/' );\nflush_rewrite_rules();\n\n$existing_games = get_posts(\n\tarray(\n\t\t'post_type'      => 'game',\n\t\t'post_status'    => 'any',\n\t\t'posts_per_page' => 1,\n\t\t'fields'         => 'ids',\n\t)\n);\n\nif ( $existing_games ) {\n\treturn;\n}\n\n/**\n * Create a simple cover image for a demo game.\n *\n * @param int    $post_id Game post ID.\n * @param string $title   Game title.\n * @param int[]  $color   RGB background color.\n */\nfunction game_log_preview_set_cover( int $post_id, string $title, array $color ): void {\n\tif ( ! function_exists( 'imagecreatetruecolor' ) ) {\n\t\treturn;\n\t}\n\n\t$width  = 264;\n\t$height = 352;\n\t$image  = imagecreatetruecolor( $width, $height );\n\tif ( false === $image ) {\n\t\treturn;\n\t}\n\n\t$background = imagecolorallocate( $image, $color[0], $color[1], $color[2] );\n\t$accent     = imagecolorallocate( $image, 255, 255, 255 );\n\timagefilledrectangle( $image, 0, 0, $width, $height, $background );\n\timagefilledrectangle( $image, 0, $height - 18, $width, $height, $accent );\n\n\t$font       = 5;\n\t$max_chars  = 18;\n\t$words      = preg_split( '/\\s+/', $title ) ?: array( $title );\n\t$lines      = array();\n\t$current    = '';\n\n\tforeach ( $words as $word ) {\n\t\t$candidate = '' === $current ? $word : $current . ' ' . $word;\n\t\tif ( strlen( $candidate ) > $max_chars && '' !== $current ) {\n\t\t\t$lines[] = $current;\n\t\t\t$current = $word;\n\t\t} else {\n\t\t\t$current = $candidate;\n\t\t}\n\t}\n\n\tif ( '' !== $current ) {\n\t\t$lines[] = $current;\n\t}\n\n\t$line_height = imagefontheight( $font ) + 6;\n\t$block_height = count( $lines ) * $line_height;\n\t$start_y      = (int) ( ( $height - $block_height ) / 2 );\n\n\tforeach ( $lines as $index => $line ) {\n\t\t$text_width = imagefontwidth( $font ) * strlen( $line );\n\t\t$x          = (int) max( 8, ( $width - $text_width ) / 2 );\n\t\t$y          = $start_y + ( $index * $line_height );\n\t\timagestring( $image, $font, $x, $y, $line, $accent );\n\t}\n\n\tob_start();\n\timagepng( $image );\n\t$png = ob_get_clean();\n\timagedestroy( $image );\n\n\tif ( ! is_string( $png ) || '' === $png ) {\n\t\treturn;\n\t}\n\n\t$upload = wp_upload_bits( 'game-cover-' . $post_id . '.png', null, $png );\n\tif ( ! empty( $upload['error'] ) || empty( $upload['file'] ) ) {\n\t\treturn;\n\t}\n\n\t$attachment_id = wp_insert_attachment(\n\t\tarray(\n\t\t\t'post_mime_type' => 'image/png',\n\t\t\t'post_title'     => $title,\n\t\t\t'post_content'   => '',\n\t\t\t'post_status'    => 'inherit',\n\t\t),\n\t\t$upload['file'],\n\t\t$post_id\n\t);\n\n\tif ( is_wp_error( $attachment_id ) || ! $attachment_id ) {\n\t\treturn;\n\t}\n\n\t$metadata = wp_generate_attachment_metadata( $attachment_id, $upload['file'] );\n\tif ( $metadata ) {\n\t\twp_update_attachment_metadata( $attachment_id, $metadata );\n\t}\n\n\tset_post_thumbnail( $post_id, $attachment_id );\n}\n\n$games = array(\n\tarray(\n\t\t'title'   => 'The Legend of Zelda: Tears of the Kingdom',\n\t\t'status'  => 'playing',\n\t\t'release' => '2023-05-12',\n\t\t'rating'  => '',\n\t\t'color'   => array( 36, 99, 72 ),\n\t),\n\tarray(\n\t\t'title'   => 'Baldur\\'s Gate 3',\n\t\t'status'  => 'playing',\n\t\t'release' => '2023-08-03',\n\t\t'rating'  => '',\n\t\t'color'   => array( 92, 42, 48 ),\n\t),\n\tarray(\n\t\t'title'   => 'Hades II',\n\t\t'status'  => 'backlog',\n\t\t'release' => '2025-09-25',\n\t\t'rating'  => '',\n\t\t'color'   => array( 48, 36, 84 ),\n\t),\n\tarray(\n\t\t'title'   => 'Metroid Prime 4: Beyond',\n\t\t'status'  => 'backlog',\n\t\t'release' => '2025-12-04',\n\t\t'rating'  => '',\n\t\t'color'   => array( 28, 64, 112 ),\n\t),\n\tarray(\n\t\t'title'   => 'Hollow Knight: Silksong',\n\t\t'status'  => 'backlog',\n\t\t'release' => '2025-09-04',\n\t\t'rating'  => '',\n\t\t'color'   => array( 120, 48, 42 ),\n\t),\n\tarray(\n\t\t'title'   => 'Elden Ring',\n\t\t'status'  => 'played',\n\t\t'release' => '2022-02-25',\n\t\t'rating'  => '10',\n\t\t'color'   => array( 92, 74, 32 ),\n\t),\n\tarray(\n\t\t'title'   => 'Celeste',\n\t\t'status'  => 'played',\n\t\t'release' => '2018-01-25',\n\t\t'rating'  => '9.5',\n\t\t'color'   => array( 72, 48, 112 ),\n\t),\n\tarray(\n\t\t'title'   => 'Disco Elysium',\n\t\t'status'  => 'played',\n\t\t'release' => '2019-10-15',\n\t\t'rating'  => '10',\n\t\t'color'   => array( 42, 72, 64 ),\n\t),\n\tarray(\n\t\t'title'   => 'Super Mario Odyssey',\n\t\t'status'  => 'played',\n\t\t'release' => '2017-10-27',\n\t\t'rating'  => '9',\n\t\t'color'   => array( 176, 48, 42 ),\n\t),\n\tarray(\n\t\t'title'   => 'Grand Theft Auto VI',\n\t\t'status'  => 'wishlist',\n\t\t'release' => '2026-11-19',\n\t\t'rating'  => '',\n\t\t'color'   => array( 28, 84, 92 ),\n\t),\n\tarray(\n\t\t'title'   => 'Intergalactic: The Heretic Prophet',\n\t\t'status'  => 'wishlist',\n\t\t'release' => '',\n\t\t'rating'  => '',\n\t\t'color'   => array( 64, 42, 96 ),\n\t),\n);\n\nforeach ( $games as $game ) {\n\t$post_id = wp_insert_post(\n\t\tarray(\n\t\t\t'post_title'  => $game['title'],\n\t\t\t'post_status' => 'publish',\n\t\t\t'post_type'   => 'game',\n\t\t\t'post_author' => 1,\n\t\t),\n\t\ttrue\n\t);\n\n\tif ( is_wp_error( $post_id ) || ! $post_id ) {\n\t\tcontinue;\n\t}\n\n\tif ( '' !== $game['release'] ) {\n\t\tupdate_post_meta( $post_id, '_game_release_date', $game['release'] );\n\t}\n\n\tif ( '' !== $game['rating'] ) {\n\t\tupdate_post_meta( $post_id, '_game_rating', $game['rating'] );\n\t}\n\n\twp_set_object_terms( $post_id, $game['status'], 'game_status' );\n\tgame_log_preview_set_cover( $post_id, $game['title'], $game['color'] );\n}\n"
+        }
+    ]
+}
