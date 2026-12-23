@@ -326,9 +326,9 @@ tr:hover .game-checkbox {
     .game-log-list .wp-list-table td[data-colname*="Actions"] .button:last-child {
         margin-bottom: 0;
     }
-	.game-log-list .wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.column-primary)::before 
-	{
-		content: unset;
+	/* WordPress 7.2 shows data-colname labels on every cell, including Title. */
+	.game-log-list .wp-list-table tr:not(.inline-edit-row):not(.no-items) td:not(.check-column)::before {
+		content: none;
 	}
 	.game-log-list     .wp-list-table tr:not(.inline-edit-row):not(.no-items) td.column-primary~td:not(.check-column) {
         padding: 3px 8px 35px 11px;
