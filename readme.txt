@@ -88,6 +88,10 @@ The plugin stores games as WordPress posts, so you can use any WordPress export 
 
 == Screenshots ==
 
+1. Search IGDB and add a game from the Add Game screen.
+2. Played and wishlist games on the public Game Log page.
+3. Collection stats and currently playing games on the public Game Log page.
+
 == Changelog ==
 
 = 1.0.9 =
