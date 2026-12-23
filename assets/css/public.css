@@ -69,13 +69,24 @@
     padding: 20px 0;
 }
 
+.game__log__container .wp-block-query-pagination-numbers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .game__log__container .wp-block-query-pagination a,
 .game__log__container .wp-block-query-pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     padding: 8px 12px;
     border: 1px solid color-mix(in srgb, var(--wp--preset--color--contrast, currentColor) 25%, transparent);
     text-decoration: none;
     color: currentColor;
     background: transparent;
+    line-height: 1.2;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
