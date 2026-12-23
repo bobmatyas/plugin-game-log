@@ -482,8 +482,9 @@
 
         // Handle select all checkbox
         selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
             gameCheckboxes.forEach(function(checkbox) {
-                checkbox.checked = this.checked;
+                checkbox.checked = isChecked;
             });
         });
 
